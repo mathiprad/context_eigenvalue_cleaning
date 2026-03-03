@@ -29,7 +29,7 @@ Installation
     ```
 
 Usage:
-- Modify the different global variables located from lines 578 to 593 in `final_projet_deep.py`, to refine the experiments and their number: 
+- Modify the different global variables located from lines 584 to 598 in `final_projet_deep.py`, to refine the experiments and their number: 
 
     - **DATASET PARAMETERS**: `C_PARAMS_VALUES`, `MATRIX_PER_PARAMS`, `MAX_BLOCKS`, `MIN_BLOCKS`, `MAX_CORRELATION`, `MIN_CORRELATION`
 
