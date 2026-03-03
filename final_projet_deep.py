@@ -351,13 +351,18 @@ class FullDeepSetModel(nn.Module):
         self.validation_loss = []
 
     def forward(self, X: torch.Tensor, P: torch.Tensor) -> torch.Tensor:
+        # compute the eigenvector embedding
         vector_embedding = self.eigenvector_embedding(
-            X, P
-        )  # Transpose so eigenvectors in the last dimension
-        contexts = self.context_model(vector_embedding)  # Get context from eigenvectors
+            X, P.transpose(-1, -2)
+        )
+        
+        # optional interactions between the eigenvector embeddings
+        contexts = self.context_model(vector_embedding)
+        
+        # final eigenvalue prediction again adding shape ratios and eigenvalues
         pred = self.baseline_eigen_model(
             torch.cat((X, contexts), dim=-1)
-        )  # Onajoute le contexte aux valeurs propre + ratio t/p
+        )
         return pred
 
 
@@ -619,5 +624,5 @@ if __name__ == "__main__":
         data.append(match_data)
         save_to_json(data)
 
-        #delete the dataloaders and models to free memory for the next experiment
+        # delete the dataloaders and models to free memory for the next experiment
         del train_loader, val_loader, full_model, baseline_model
